@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Koşu Performans Testleri ve Antrenman Hesaplayıcısı</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-shadow { box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        .text-gradient { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); transition: all 0.3s ease; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+        .input-focus:focus { border-color: #667eea; box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1); }
+         { body { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <div class="gradient-bg text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <i class="fas fa-running text-4xl mr-3"></i>
+                <h1 class="text-3xl md:text-4xl font-bold">Koşu Performans Testleri</h1>
+            </div>
+            <p class="text-lg opacity-90">Bilimsel Temelli Antrenman Rehberi ve Hesaplayıcısı</p>
+            <div class="mt-4 bg-white bg-opacity-20 rounded-lg p-3 inline-block">
+                <p class="text-sm font-medium">
+                    <i class="fas fa-user-graduate mr-2"></i>
+                    Hazırlayan: <strong>Ümit Emre Erdoğan</strong>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disclaimer Section -->
+    <div class="max-w-6xl mx-auto px-4 py-6">
+        <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg card-shadow">
+            <div class="flex items-start">
+                <i class="fas fa-exclamation-triangle text-red-500 text-xl mr-3 mt-1"></i>
+                <div>
+                    <h3 class="text-red-800 font-semibold text-lg mb-2">Önemli Uyarılar</h3>
+                    <div class="text-red-700 space-y-2">
+                        <p><strong>Sağlık Uyarısı:</strong> Bu testler yüksek yoğunluklu egzersizler içerir. Kalp hastalığı, yüksek tansiyon veya başka sağlık sorunlarınız varsa doktorunuza danışın.</p>
+                        <p><strong>Antrenör Danışmanlığı:</strong> Test sonuçlarının doğru yorumlanması ve antrenman planlaması için deneyimli bir koşu antrenörü ile çalışmanızı önemle tavsiye ederiz.</p>
+                        <p><strong>Sorumluluk:</strong> Bu testleri kendi sorumluluğunuzda uygulayın. Herhangi bir rahatsızlık hissettiğinizde testi derhal durdurun.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Introduction -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl card-shadow p-8">
+            <h2 class="text-2xl font-bold text-gradient mb-6">Laktat Eşiği ve Performans Testleri</h2>
+            <div class="prose prose-lg max-w-none">
+                <p class="text-gray-700 leading-relaxed mb-4">
+                    Laktat eşiği, kandaki laktat birikiminin vücudun temizleme kapasitesini aştığı egzersiz yoğunluğu seviyesidir. 
+                    Bu nokta, düşük ve yüksek yoğunluklu egzersiz arasındaki kritik sınırı oluşturur ve tüm antrenman zonlarının 
+                    temelini belirler.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 mt-8">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <i class="fas fa-heart text-blue-600 text-2xl mb-3"></i>
+                        <h3 class="font-semibold text-blue-800">Aerobik Sistem</h3>
+                        <p class="text-blue-700 text-sm">Uzun süre sürdürülebilir enerji üretimi</p>
+                    </div>
+                    <div class="bg-orange-50 p-6 rounded-lg">
+                        <i class="fas fa-bolt text-orange-600 text-2xl mb-3"></i>
+                        <h3 class="font-semibold text-orange-800">Glikolotik Sistem</h3>
+                        <p class="text-orange-700 text-sm">Yüksek yoğunluk için hızlı enerji</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <i class="fas fa-balance-scale text-green-600 text-2xl mb-3"></i>
+                        <h3 class="font-semibold text-green-800">Laktat Eşiği</h3>
+                        <p class="text-green-700 text-sm">İki sistem arasındaki denge noktası</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Amateur Runner Tests -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl card-shadow p-8">
+            <h2 class="text-2xl font-bold text-gradient mb-8">
+                <i class="fas fa-user mr-2"></i>Amatör Koşucular İçin Test Protokolleri
+            </h2>
+
+            <!-- 30 Minute Test -->
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                    <i class="fas fa-clock mr-2 text-blue-600"></i>30 Dakika Laktat Eşiği Testi (Ana Test)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-4">Adım Adım Test Prosedürü:</h4>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-1">1</span>
+                                <div>
+                                    <p class="font-medium">Isınma (15-20 dakika)</p>
+                                    <p class="text-gray-600 text-sm">10-15 dakika kolay koşu + 3-4 stride (20 saniye hızlanma)</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-1">2</span>
+                                <div>
+                                    <p class="font-medium">Test Hazırlığı</p>
+                                    <p class="text-gray-600 text-sm">GPS saati başlatın, kalp atış monitörünü kontrol edin</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-1">3</span>
+                                <div>
+                                    <p class="font-medium">30 Dakika Test</p>
+                                    <p class="text-gray-600 text-sm">30 dakika boyunca sürdürebileceğiniz maksimum sabit tempo</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="bg-blue-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-sm mr-3 mt-1">4</span>
+                                <div>
+                                    <p class="font-medium">Soğuma</p>
+                                    <p class="text-gray-600 text-sm">10-15 dakika kolay koşu ile soğuma</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-700 mb-4">Gerekli Ekipman ve Koşullar:</h4>
+                        <div class="bg-gray-50 p-4 rounded-lg space-y-2">
+                            <p class="text-sm"><i class="fas fa-satellite-dish mr-2 text-green-600"></i>GPS saati veya telefon uygulaması</p>
+                            <p class="text-sm"><i class="fas fa-heartbeat mr-2 text-red-600"></i>Kalp atış monitörü (göğüs bandı önerilir)</p>
+                            <p class="text-sm"><i class="fas fa-road mr-2 text-blue-600"></i>Düz, kesintisiz 5-10 km parkur</p>
+                            <p class="text-sm"><i class="fas fa-cloud-sun mr-2 text-yellow-600"></i>Ilıman hava koşulları</p>
+                            <p class="text-sm"><i class="fas fa-user mr-2 text-gray-600"></i>Yalnız koşu (yarış değil test)</p>
+                        </div>
+                        <div class="mt-4 bg-yellow-50 p-4 rounded-lg">
+                            <p class="text-yellow-800 text-sm">
+                                <i class="fas fa-lightbulb mr-2"></i>
+                                <strong>İpucu:</strong> İlk 10 dakika biraz tutucu başlayıp, son 20 dakikada hedef tempoya ulaşın.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 20 Minute Test -->
+            <div class="mb-12">
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                    <i class="fas fa-stopwatch mr-2 text-green-600"></i>20 Dakika Alternatif Test
+                </h3>
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <p class="text-green-800 mb-4">30 dakika çok zorlayıcı geliyorsa, 20 dakikalık alternatif test kullanabilirsiniz.</p>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-medium mb-2">Test Prosedürü:</h4>
+                            <ul class="text-sm text-green-700 space-y-1">
+                                <li>• 10-15 dakika ısınma</li>
+                                <li>• 20 dakika maksimum sürdürülebilir tempo</li>
+                                <li>• 10 dakika soğuma</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 class="font-medium mb-2">Hesaplama:</h4>
+                            <p class="text-sm text-green-700">Laktat Eşiği HR = 20dk ortalama HR × 0.95</p>
+                            <p class="text-sm text-green-700">Laktat Eşiği Hız = 20dk ortalama hız × 1.05</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10K Race Test -->
+            <div>
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                    <i class="fas fa-medal mr-2 text-purple-600"></i>10 Km Yarış Testi
+                </h3>
+                <div class="bg-purple-50 p-6 rounded-lg">
+                    <p class="text-purple-800 mb-4">En pratik ve motive edici test yöntemi - gerçek yarış atmosferi ile!</p>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded">
+                            <h4 class="font-medium text-purple-800">Yarış Avantajları</h4>
+                            <ul class="text-sm text-purple-700 mt-2 space-y-1">
+                                <li>• Motivasyon yüksek</li>
+                                <li>• Kapalı yol güvenliği</li>
+                                <li>• Su istasyonları</li>
+                                <li>• Gerçek koşu koşulları</li>
+                            </ul>
+                        </div>
+                        <div class="bg-white p-4 rounded">
+                            <h4 class="font-medium text-purple-800">Sonuç Değerlendirmesi</h4>
+                            <p class="text-sm text-purple-700 mt-2">
+                                10 km yarış hızınız laktat eşiğinden yaklaşık %10 daha hızlıdır.
+                            </p>
+                        </div>
+                        <div class="bg-white p-4 rounded">
+                            <h4 class="font-medium text-purple-800">Hesaplama</h4>
+                            <p class="text-sm text-purple-700 mt-2">
+                                Gerçek LT Hızı = 10K Hızı + 15-20 sn/km
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Professional Runner Tests -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl card-shadow p-8">
+            <h2 class="text-2xl font-bold text-gradient mb-8">
+                <i class="fas fa-trophy mr-2"></i>Profesyonel Koşucular İçin Test Protokolleri
+            </h2>
+
+            <!-- Laboratory VO2 Max -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                    <i class="fas fa-flask mr-2 text-red-600"></i>Laboratuvar VO2 Max Testi (Altın Standart)
+                </h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-red-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-red-800 mb-4">Test Protokolü</h4>
+                        <div class="space-y-3 text-red-700">
+                            <p><strong>Başlangıç:</strong> 8-10 km/saat düşük hız</p>
+                            <p><strong>Artış:</strong> Her 1-2 dakikada 1-2 km/saat</p>
+                            <p><strong>Süre:</strong> 8-17 dakika (optimal)</p>
+                            <p><strong>Ölçümler:</strong> VO2max, laktat eşikleri, kalp atış hızı</p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-gray-800 mb-4">Elit Sporcu VO2max Değerleri</h4>
+                        <div class="space-y-2 text-gray-700">
+                            <p><i class="fas fa-male mr-2"></i><strong>Erkek elit:</strong> 70-85 ml/kg/dk</p>
+                            <p><i class="fas fa-female mr-2"></i><strong>Kadın elit:</strong> 60-75 ml/kg/dk</p>
+                            <p><i class="fas fa-user mr-2"></i><strong>İyi amatör:</strong> ~60 ml/kg/dk</p>
+                            <p><i class="fas fa-users mr-2"></i><strong>Ortalama:</strong> 35-45 ml/kg/dk</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Multi-Test Protocol -->
+            <div>
+                <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                    <i class="fas fa-layer-group mr-2 text-blue-600"></i>Çoklu Test Protokolü (Matthew Boyd Sistemi)
+                </h3>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-blue-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-blue-800 mb-3">20dk LT2 Testi</h4>
+                        <ul class="text-sm text-blue-700 space-y-1">
+                            <li>• İkinci laktat eşiği</li>
+                            <li>• Yarış hızı tahmini</li>
+                            <li>• 4-8 hafta aralıklarla</li>
+                        </ul>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-green-800 mb-3">40dk LT1 Testi</h4>
+                        <ul class="text-sm text-green-700 space-y-1">
+                            <li>• Birinci laktat eşiği</li>
+                            <li>• Aerobik taban</li>
+                            <li>• LT2 nabzının %95'i</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50 p-6 rounded-lg">
+                        <h4 class="font-semibold text-purple-800 mb-3">5dk VO2max</h4>
+                        <ul class="text-sm text-purple-700 space-y-1">
+                            <li>• Maksimal aerobik güç</li>
+                            <li>• İnterval tempoları</li>
+                            <li>• En üst hız kapasitesi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Comparison Table -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl card-shadow p-8">
+            <h2 class="text-2xl font-bold text-gradient mb-8">
+                <i class="fas fa-balance-scale mr-2"></i>Test Protokolleri Karşılaştırması
+            </h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-gray-50">
+                            <th class="p-3 text-left font-semibold">Test Türü</th>
+                            <th class="p-3 text-left font-semibold">Süre</th>
+                            <th class="p-3 text-left font-semibold">Zorluk</th>
+                            <th class="p-3 text-left font-semibold">Maliyet</th>
+                            <th class="p-3 text-left font-semibold">Doğruluk</th>
+                            <th class="p-3 text-left font-semibold">Hedef Kitle</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-gray-100">
+                        <tr>
+                            <td class="p-3 font-medium">30dk Saha Testi</td>
+                            <td class="p-3">60 dakika</td>
+                            <td class="p-3"><span class="text-yellow-600">●●●○○</span> Orta-Yüksek</td>
+                            <td class="p-3"><span class="text-green-600">●○○○○</span> Ücretsiz</td>
+                            <td class="p-3"><span class="text-blue-600">●●●●○</span> Çok İyi</td>
+                            <td class="p-3">Tüm seviyeler</td>
+                        </tr>
+                        <tr class="bg-gray-25">
+                            <td class="p-3 font-medium">20dk Saha Testi</td>
+                            <td class="p-3">45 dakika</td>
+                            <td class="p-3"><span class="text-yellow-600">●●●○○</span> Orta</td>
+                            <td class="p-3"><span class="text-green-600">●○○○○</span> Ücretsiz</td>
+                            <td class="p-3"><span class="text-blue-600">●●●○○</span> İyi</td>
+                            <td class="p-3">Başlangıç-Orta</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">10K Yarışı</td>
+                            <td class="p-3">35-75 dakika</td>
+                            <td class="p-3"><span class="text-red-600">●●●●○</span> Yüksek</td>
+                            <td class="p-3"><span class="text-yellow-600">●●○○○</span> Ekonomik</td>
+                            <td class="p-3"><span class="text-blue-600">●●●●○</span> Çok İyi</td>
+                            <td class="p-3">Tüm seviyeler</td>
+                        </tr>
+                        <tr class="bg-gray-25">
+                            <td class="p-3 font-medium">Laboratuvar VO2max</td>
+                            <td class="p-3">60-90 dakika</td>
+                            <td class="p-3"><span class="text-red-600">●●●●●</span> Maksimal</td>
+                            <td class="p-3"><span class="text-red-600">●●●●●</span> Maliyetli</td>
+                            <td class="p-3"><span class="text-blue-600">●●●●●</span> Mükemmel</td>
+                            <td class="p-3">İleri-Profesyonel</td>
+                        </tr>
+                        <tr>
+                            <td class="p-3 font-medium">Çoklu Test Protokolü</td>
+                            <td class="p-3">3-4 saat</td>
+                            <td class="p-3"><span class="text-red-600">●●●●●</span> Maksimal</td>
+                            <td class="p-3"><span class="text-yellow-600">●●○○○</span> Orta</td>
+                            <td class="p-3"><span class="text-blue-600">●●●●●</span> Mükemmel</td>
+                            <td class="p-3">Profesyonel</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comprehensive Calculator -->
+    <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="bg-white rounded-xl card-shadow p-8">
+            <h2 class="text-2xl font-bold text-gradient mb-8">
+                <i class="fas fa-calculator mr-2"></i>Kapsamlı Antrenman Hesaplayıcısı
+            </h2>
+            <p class="text-gray-600 mb-8">Test sonuçlarınızı girin, tüm antrenman zonlarınızı ve tahmini yarış sürelerinizi hesaplayalım!</p>
+
+            <!-- Input Section -->
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-blue-800 mb-4">Laktat Eşiği Test Sonuçları</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Test Süresi (dakika:saniye)</label>
+                            <input type="text" id="testTime" placeholder="30:00" class="w-full p-3 border border-gray-300 rounded-lg input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Ortalama Hız (dakika:saniye/km)</label>
+                            <input type="text" id="paceInput" placeholder="4:30" class="w-full p-3 border border-gray-300 rounded-lg input-focus">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Ortalama Kalp Atışı (atım/dakika)</label>
+                            <input type="number" id="hrInput" placeholder="170" class="w-full p-3 border border-gray-300 rounded-lg input-focus">
+                        </div>
+                        <button onclick="calculateZones()" class="w-full btn-primary text-white py-3 px-6 rounded-lg font-medium">
+                            <i class="fas fa-play mr-2"></i>Hesapla
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="font-semibold text-green-800 mb-4">Test Türü Seçimi</h3>
+                    <div class="space-y-3">
+                        <label class="flex items-center">
+                            <input type="radio" name="testType" value="30min" checked class="mr-2">
+                            <span class="text-green-700">30 Dakika Test (Direkt LT değeri)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="testType" value="20min" class="mr-2">
+                            <span class="text-green-700">20 Dakika Test (%5 düzeltme)</span>
+                        </label>
+                        <label class="flex items-center">
+                            <input type="radio" name="testType" value="10k" class="mr-2">
+                            <span class="text-green-700">10K Yarışı (%10 düzeltme)</span>
+                        </label>
+                    </div>
+                    <div class="mt-6 p-4 bg-white rounded">
+                        <h4 class="font-medium text-gray-800 mb-2">Hesaplama Notları:</h4>
+                        <ul class="text-sm text-gray-600 space-y-1">
+                            <li>• 30dk test: Direkt laktat eşiği değeri</li>
+                            <li>• 20dk test: %5 yavaşlatılarak hesaplanır</li>
+                            <li>• 10K yarışı: %10 yavaşlatılarak hesaplanır</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+                <!-- Training Pace Zones -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                        <i class="fas fa-tachometer-alt mr-2 text-blue-600"></i>Antrenman Hız Zonları
+                    </h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div class="bg-green-50 p-4 rounded-lg border border-green-200">
+                            <h4 class="font-semibold text-green-800">Kolay Koşu</h4>
+                            <p class="text-2xl font-bold text-green-700" id="easyPace">-</p>
+                            <p class="text-sm text-green-600">Günlük antrenman temposu</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+                            <h4 class="font-semibold text-blue-800">Maraton Hızı</h4>
+                            <p class="text-2xl font-bold text-blue-700" id="marathonPace">-</p>
+                            <p class="text-sm text-blue-600">42K yarış temposu</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                            <h4 class="font-semibold text-yellow-800">Yarı Maraton</h4>
+                            <p class="text-2xl font-bold text-yellow-700" id="halfPace">-</p>
+                            <p class="text-sm text-yellow-600">21K yarış temposu</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg border border-orange-200">
+                            <h4 class="font-semibold text-orange-800">Eşik Hızı</h4>
+                            <p class="text-2xl font-bold text-orange-700" id="thresholdPace">-</p>
+                            <p class="text-sm text-orange-600">Tempo koşu hızı</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg border border-red-200">
+                            <h4 class="font-semibold text-red-800">10K Hızı</h4>
+                            <p class="text-2xl font-bold text-red-700" id="tenKPace">-</p>
+                            <p class="text-sm text-red-600">10K yarış temposu</p>
+                        </div>
+                        <div class="bg-purple-50 p-4 rounded-lg border border-purple-200">
+                            <h4 class="font-semibold text-purple-800">VO2max Hızı</h4>
+                            <p class="text-2xl font-bold text-purple-700" id="vo2maxPace">-</p>
+                            <p class="text-sm text-purple-600">İnterval temposu</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Heart Rate Zones -->
+                <div class="mb-8">
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                        <i class="fas fa-heartbeat mr-2 text-red-600"></i>Kalp Atış Zonları
+                    </h3>
+                    <div class="grid md:grid-cols-5 gap-4">
+                        <div class="bg-gray-50 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-gray-700">Zon 1</h4>
+                            <p class="text-lg font-bold text-gray-600" id="zone1HR">-</p>
+                            <p class="text-xs text-gray-500">İyileşme</p>
+                        </div>
+                        <div class="bg-blue-50 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-blue-700">Zon 2</h4>
+                            <p class="text-lg font-bold text-blue-600" id="zone2HR">-</p>
+                            <p class="text-xs text-blue-500">Dayanıklılık</p>
+                        </div>
+                        <div class="bg-yellow-50 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-yellow-700">Zon 3</h4>
+                            <p class="text-lg font-bold text-yellow-600" id="zone3HR">-</p>
+                            <p class="text-xs text-yellow-500">Tempo</p>
+                        </div>
+                        <div class="bg-orange-50 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-orange-700">Zon 4</h4>
+                            <p class="text-lg font-bold text-orange-600" id="zone4HR">-</p>
+                            <p class="text-xs text-orange-500">Eşik</p>
+                        </div>
+                        <div class="bg-red-50 p-4 rounded-lg text-center">
+                            <h4 class="font-semibold text-red-700">Zon 5</h4>
+                            <p class="text-lg font-bold text-red-600" id="zone5HR">-</p>
+                            <p class="text-xs text-red-500">VO2max</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Race Time Predictions -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-6 text-gray-800">
+                        <i class="fas fa-trophy mr-2 text-yellow-600"></i>Tahmini Yarış Süreleri
+                    </h3>
+                    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-gradient-to-br from-green-100 to-green-200 p-6 rounded-lg text-center">
+                            <i class="fas fa-medal text-3xl text-green-600 mb-2"></i>
+                            <h4 class="font-semibold text-green-800">5K</h4>
+                            <p class="text-2xl font-bold text-green-700" id="race5K">-</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-blue-100 to-blue-200 p-6 rounded-lg text-center">
+                            <i class="fas fa-medal text-3xl text-blue-600 mb-2"></i>
+                            <h4 class="font-semibold text-blue-800">10K</h4>
+                            <p class="text-2xl font-bold text-blue-700" id="race10K">-</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 p-6 rounded-lg text-center">
+                            <i class="fas fa-medal text-3xl text-yellow-600 mb-2"></i>
+                            <h4 class="font-semibold text-yellow-800">Yarı Maraton</h4>
+                            <p class="text-2xl font-bold text-yellow-700" id="raceHalf">-</p>
+                        </div>
+                        <div class="bg-gradient-to-br from-purple-100 to-purple-200 p-6 rounded-lg text-center">
+                            <i class="fas fa-trophy text-3xl text-purple-600 mb-2"></i>
+                            <h4 class="font-semibold text-purple-800">Maraton</h4>
+                            <p class="text-2xl font-bold text-purple-700" id="raceMarathon">-</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8 mt-16">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-lg font-semibold mb-2">
+                <i class="fas fa-user-graduate mr-2"></i>Hazırlayan: Ümit Emre Erdoğan
+            </p>
+            <p class="opacity-75">Bilimsel temelli koşu performans analizi ve antrenman rehberi</p>
+            <div class="mt-4 text-sm opacity-60">
+                <p>Bu hesaplayıcı bilimsel araştırmalara dayanarak hazırlanmıştır ancak bireysel farklılıklar olabileceğini unutmayın.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function timeToSeconds(timeStr) {
+            const parts = timeStr.split(':');
+            return parseInt(parts[0]) * 60 + parseInt(parts[1]);
+        }
+
+        function secondsToTime(seconds) {
+            const minutes = Math.floor(seconds / 60);
+            const secs = Math.round(seconds % 60);
+            return `${minutes}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function calculateRaceTime(paceSeconds, distance) {
+            const totalSeconds = paceSeconds * distance;
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = Math.round(totalSeconds % 60);
+            
+            if (hours > 0) {
+                return `${hours}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            } else {
+                return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        function calculateZones() {
+            const paceInput = document.getElementById('paceInput').value;
+            const hrInput = parseInt(document.getElementById('hrInput').value);
+            const testType = document.querySelector('input[name="testType"]:checked').value;
+
+            if (!paceInput || !hrInput) {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+
+            // Parse pace input (mm:ss format)
+            const paceSeconds = timeToSeconds(paceInput);
+            let ltPace = paceSeconds;
+            let ltHR = hrInput;
+
+            // Adjust based on test type
+            if (testType === '20min') {
+                ltPace = paceSeconds * 1.05; // 5% slower
+                ltHR = hrInput * 0.95; // 5% lower
+            } else if (testType === '10k') {
+                ltPace = paceSeconds * 1.10; // 10% slower
+                ltHR = hrInput * 0.95; // Estimate
+            }
+
+            // Calculate pace zones
+            const easyPace = ltPace + 120; // +2 minutes
+            const marathonPace = ltPace + 20; // +20 seconds
+            const halfPace = ltPace + 8; // +8 seconds
+            const thresholdPace = ltPace; // LT pace
+            const tenKPace = ltPace - 8; // -8 seconds
+            const vo2maxPace = ltPace - 27; // -27 seconds
+
+            // Update pace displays
+            document.getElementById('easyPace').textContent = secondsToTime(easyPace);
+            document.getElementById('marathonPace').textContent = secondsToTime(marathonPace);
+            document.getElementById('halfPace').textContent = secondsToTime(halfPace);
+            document.getElementById('thresholdPace').textContent = secondsToTime(thresholdPace);
+            document.getElementById('tenKPace').textContent = secondsToTime(tenKPace);
+            document.getElementById('vo2maxPace').textContent = secondsToTime(vo2maxPace);
+
+            // Calculate HR zones
+            const zone1 = Math.round(ltHR * 0.75); // <80% of LTHR
+            const zone2 = Math.round(ltHR * 0.84) + '-' + Math.round(ltHR * 0.88); // 80-88%
+            const zone3 = Math.round(ltHR * 0.89) + '-' + Math.round(ltHR * 0.95); // 89-95%
+            const zone4 = Math.round(ltHR * 0.96) + '-' + Math.round(ltHR * 0.99); // 96-99%
+            const zone5 = Math.round(ltHR * 1.01); // >101%
+
+            // Update HR displays
+            document.getElementById('zone1HR').textContent = '<' + zone1;
+            document.getElementById('zone2HR').textContent = zone2;
+            document.getElementById('zone3HR').textContent = zone3;
+            document.getElementById('zone4HR').textContent = zone4;
+            document.getElementById('zone5HR').textContent = zone5 + '+';
+
+            // Calculate race times
+            const race5K = calculateRaceTime(vo2maxPace, 5);
+            const race10K = calculateRaceTime(tenKPace, 10);
+            const raceHalf = calculateRaceTime(halfPace, 21.1);
+            const raceMarathon = calculateRaceTime(marathonPace, 42.2);
+
+            // Update race time displays
+            document.getElementById('race5K').textContent = race5K;
+            document.getElementById('race10K').textContent = race10K;
+            document.getElementById('raceHalf').textContent = raceHalf;
+            document.getElementById('raceMarathon').textContent = raceMarathon;
+
+            // Show results
+            document.getElementById('results').classList.remove('hidden');
+
+            // Smooth scroll to results
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Input formatting
+        document.getElementById('paceInput').addEventListener('input', function(e) {
+            let value = e.target.value.replace(/[^\d:]/g, '');
+            if (value.length === 3 && !value.includes(':')) {
+                value = value.substring(0, 1) + ':' + value.substring(1);
+            }
+            e.target.value = value;
+        });
+    </script>
+</body>
+</html>
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDh%2FDS6KWgpzZjLUvsxxMf8CYV1yBuU1Zy%2FGn4jNmdKK%2FLaBjkUWUGrgvvpPBUnYxjQg7gV2of1LlTnGFg9llrhM91Apl8fBjUkJUa%2BchxYTG0BEEs33QNIrergwoxY8XL7V7GS5FhfadNiNVyL4eOyrAB03zKvsOQkUY%2BqKZ%2B6VBhKg09BReHGUppu0XhagCQvPpsqi9uWjg640%2FBpUgsciI2oWtMSa73xHbym%2FUtinvMEP7Zd7a4Ab5NS9tyt9Jw4v%2Bbyr%2BH8FRzJVQCYhfKmvKnkBKVyOdRuwya98blfhkrFvHpIIPjpjO4mCFfIBT8kTConG0IPW%2FIFbWYo9ln%2FzA2JHPMH7qxNzep%2B4YuJKHRLZE44%2BFEpUAF%2FU0ML6Id0vEV6o5MfmPtrGFYcZV5lklYq6hv4UMWga3QltTNykUtc9sKVgp6797SRHBQgh8pzC2o4Yy6dALNRVHfy2v4EV5Y64OHmZ%2BCx%2Fw96dn2wqty279RRL36zBNXMeioLoxwMlWkasyMDxXbHABRVs1JKw%3D";
+        window.__genspark_locale = "en-US";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDh/DS6KWgpzZjLUvsxxMf8CYV1yBuU1Zy/Gn4jNmdKK/LaBjkUWUGrgvvpPBUnYxjQg7gV2of1LlTnGFg9llrhM91Apl8fBjUkJUa+chxYTG0BEEs33QNIrergwoxY8XL7V7GS5FhfadNiNVyL4eOyrAB03zKvsOQkUY+qKZ+6VBhKg09BReHGUppu0XhagCQvPpsqi9uWjg640/BpUgsciI2oWtMSa73xHbym/UtinvMEP7Zd7a4Ab5NS9tyt9Jw4v+byr+H8FRzJVQCYhfKmvKnkBKVyOdRuwya98blfhkrFvHpIIPjpjO4mCFfIBT8kTConG0IPW/IFbWYo9ln/zA2JHPMH7qxNzep+4YuJKHRLZE44+FEpUAF/U0ML6Id0vEV6o5MfmPtrGFYcZV5lklYq6hv4UMWga3QltTNykUtc9sKVgp6797SRHBQgh8pzC2o4Yy6dALNRVHfy2v4EV5Y64OHmZ+Cx/w96dn2wqty279RRL36zBNXMeioLoxwMlWkasyMDxXbHABRVs1JKw=";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="https://www.genspark.ai/notice_dialog.js"></script>
+    
