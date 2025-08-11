@@ -1,0 +1,2 @@
+# Kosu_Performans_Testleri_Rehberi
+Kosuda literatürdeki performans testleri ve karşılaştırması
